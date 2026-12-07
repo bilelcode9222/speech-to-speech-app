@@ -102,8 +102,8 @@ export async function syncPremiumWithBackend(): Promise<boolean> {
 }
 
 export async function waitForPremiumBackendSync(
-  attempts = 10,
-  delayMs = 1200,
+  attempts = 5,
+  delayMs = 2000,
 ): Promise<boolean> {
   const ready = await configureRevenueCat();
   if (!ready) return false;
@@ -125,7 +125,7 @@ export async function waitForPremiumBackendSync(
     }
 
     if (attempt < attempts - 1) {
-      await sleep(delayMs);
+      await sleep(Math.min(30_000, delayMs * 2 ** attempt));
     }
   }
 

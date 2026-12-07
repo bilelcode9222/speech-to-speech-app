@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 
-function server({ entitlement, offline = false, apiKey = 'server-test-key' } = {}) {
+function server({ entitlement, offline = false, rateLimited = false, apiKey = 'server-test-key' } = {}) {
   const config = { databaseUrl: '', revenueCat: { apiKey, entitlementId: 'premium' } };
   let calls = 0, current = entitlement, unavailable = offline;
   const mocks = {
@@ -15,9 +15,10 @@ function server({ entitlement, offline = false, apiKey = 'server-test-key' } = {
       calls++;
       assert.ok(url.endsWith('/installation'));
       assert.equal(options.headers.Authorization, 'Bearer server-test-key');
+      if (rateLimited) throw Object.assign(Error('rate limited'), { response: { status: 429, headers: { 'retry-after': '60' } } });
       if (unavailable) throw Error('RevenueCat unavailable');
       return { data: { subscriber: { entitlements: current ? { premium: current } : {} } } };
-    }, isAxiosError: () => false },
+    }, isAxiosError: (error) => Boolean(error.response) },
   };
   function load(file) {
     const filename = path.resolve(__dirname, '../src', file);
@@ -73,4 +74,17 @@ test('free translations remain available without any subscription', async () => 
   assert.equal((await s.access.beginTranslation('installation')).allowed, true);
   await s.access.recordSuccessfulTranslation('installation', false); s.access.finishTranslation('installation');
   assert.equal((await s.access.inspectAccess('installation')).freeUsed, 1);
+});
+
+ test('concurrent entitlement requests share one upstream request', async () => {
+  const s = server();
+  await Promise.all([s.rc.isPremiumSubscriber('installation'), s.rc.isPremiumSubscriber('installation')]);
+  assert.equal(s.calls(), 1);
+});
+test('429 pauses subsequent upstream requests without granting premium', async () => {
+  const s = server({ rateLimited: true });
+  assert.equal(await s.rc.isPremiumSubscriber('installation'), false);
+  s.rc.invalidateRevenueCatCache('installation');
+  assert.equal(await s.rc.isPremiumSubscriber('installation'), false);
+  assert.equal(s.calls(), 1);
 });

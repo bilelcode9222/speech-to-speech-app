@@ -6,15 +6,22 @@ import {
 } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
 
+const RECORDING_AUDIO_MODE = { allowsRecording: true, playsInSilentMode: true } as const;
+
+export async function activateRecordingMode(): Promise<void> {
+  try { await setAudioModeAsync(RECORDING_AUDIO_MODE); }
+  catch {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await setAudioModeAsync(RECORDING_AUDIO_MODE);
+  }
+}
+
 /** Demande l'autorisation micro au moment où l'utilisateur veut enregistrer. */
 export async function prepareAudioSession(): Promise<boolean> {
   const permission = await AudioModule.requestRecordingPermissionsAsync();
   if (!permission.granted) return false;
 
-  await setAudioModeAsync({
-    allowsRecording: true,
-    playsInSilentMode: true,
-  });
+  await activateRecordingMode();
 
   return true;
 }

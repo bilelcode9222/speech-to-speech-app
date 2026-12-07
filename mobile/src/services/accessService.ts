@@ -38,6 +38,13 @@ export function getAccessStatus(): Promise<AccessStatus> {
   return requestAccess('GET', '/api/access');
 }
 
+let refreshInFlight: Promise<AccessStatus> | null = null;
+
 export function refreshAccessStatus(): Promise<AccessStatus> {
-  return requestAccess('POST', '/api/access/refresh');
+  if (refreshInFlight) return refreshInFlight;
+  const request = requestAccess('POST', '/api/access/refresh');
+  refreshInFlight = request;
+  const clear = () => { if (refreshInFlight === request) refreshInFlight = null; };
+  void request.then(clear, clear);
+  return request;
 }
