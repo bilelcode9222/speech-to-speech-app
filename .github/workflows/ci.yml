@@ -2,6 +2,7 @@ name: Nevi CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main, release/appstore-hardening]
 
@@ -18,11 +19,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm install
       - run: npm run check
+        env:
+          ANONYMOUS_SESSION_SECRET: ci-session-secret-long-enough-for-nevi
+          AI_PROVIDER: device
+          TTS_PROVIDER: device
+      - run: npm test
         env:
           ANONYMOUS_SESSION_SECRET: ci-session-secret-long-enough-for-nevi
           AI_PROVIDER: device
