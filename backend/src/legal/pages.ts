@@ -76,10 +76,10 @@ export function termsPage(): string {
     <p>Les présentes conditions complètent les conditions applicables à votre achat via l’App Store. En utilisant Nevi, vous acceptez également le <a href="${APPLE_EULA}">Contrat de licence utilisateur final standard d’Apple</a> lorsque celui-ci s’applique.</p>
 
     <h2>Abonnements Nevi AI</h2>
-    <p>Le nouvel écran d’abonnement propose deux formules renouvelables automatiquement. Au 19 septembre 2026, les tarifs de l’App Store français sont les suivants :</p>
+    <p>Le nouvel écran d’abonnement propose deux formules renouvelables automatiquement. Au 12 décembre 2026, les tarifs de l’App Store français sont les suivants :</p>
     <ul>
-      <li><strong>Annuel : 49,99 € par an, sans essai gratuit.</strong> Le montant annuel est débité lors de la confirmation de l’achat.</li>
-      <li><strong>Hebdomadaire : 5,99 € par semaine, avec 3 jours d’essai gratuit pour les comptes éligibles.</strong> Aucun paiement n’est prélevé au début d’un essai éligible ; l’abonnement devient payant à sa fin sauf annulation dans les délais indiqués par Apple. Sans éligibilité à l’essai, le paiement intervient dès la confirmation de l’achat.</li>
+      <li><strong>Annuel : 49,99 € par an, avec 7 jours d’essai gratuit pour les comptes éligibles.</strong> Aucun paiement n’est prélevé au début d’un essai éligible ; le montant annuel est débité à sa fin sauf annulation dans les délais indiqués par Apple. Sans éligibilité à l’essai, le paiement intervient dès la confirmation de l’achat.</li>
+      <li><strong>Hebdomadaire : 5,99 € par semaine, avec 7 jours d’essai gratuit pour les comptes éligibles.</strong> Aucun paiement n’est prélevé au début d’un essai éligible ; l’abonnement devient payant à sa fin sauf annulation dans les délais indiqués par Apple. Sans éligibilité à l’essai, le paiement intervient dès la confirmation de l’achat.</li>
     </ul>
     <p>Le prix, la devise, la durée et l’éligibilité à l’essai présentés par l’App Store avant la confirmation font foi pour votre achat et peuvent varier selon votre pays. Un éventuel équivalent par jour ou par mois est une indication de comparaison ; la facturation reste hebdomadaire ou annuelle selon la formule choisie.</p>
     <p>La formule mensuelle n’est plus proposée dans le nouvel écran d’abonnement. Les abonnements mensuels déjà actifs restent gérables et restaurables via Apple selon leurs conditions d’achat.</p>
